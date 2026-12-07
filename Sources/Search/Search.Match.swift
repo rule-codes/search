@@ -8,3 +8,5 @@ extension Search {
         }
     }
 }
+
+extension Search.Match: Sendable where Position: Sendable {}

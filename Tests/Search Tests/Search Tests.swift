@@ -21,3 +21,9 @@ import Testing
         _ = try Search(42).first(from: 0, advance: { _ in nil }, matching: { _, _ in nil })
     }
 }
+@Test func `search, selection and match are sendable for sendable parameters`() {
+    func sendable<T: Sendable>(_ value: T) -> T { value }
+    let search = sendable(Search(42))
+    #expect(sendable(search.selecting(.end)).boundary == .end)
+    #expect(sendable(Search<Int>.Match(start: 1, end: 2)).end == 2)
+}

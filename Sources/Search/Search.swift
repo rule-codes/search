@@ -18,3 +18,5 @@ extension Search {
         }
     }
 }
+
+extension Search: Sendable where Pattern: Sendable {}

@@ -24,3 +24,5 @@ extension Search.Selection {
         }
     }
 }
+
+extension Search.Selection: Sendable where Pattern: Sendable {}
