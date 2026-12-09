@@ -1,6 +1,6 @@
 # search
 
-Use this package to find the first place a pattern occurs when you define the positions yourself: you supply how to step from one position to the next and how to test the pattern at a position. Start from `Search<Pattern>`. Use `Search<Pattern>.Selection` when you need only one boundary of the match, for example where a run of input ends at a delimiter. To search a Swift sequence or collection directly, use swift-iterator with its `Search` trait instead. It builds on these types.
+Use this package to find the first place a pattern occurs when you define the positions yourself: you supply how to step from one position to the next and how to test the pattern at a position. Start from `Search<Pattern>`. Use `Search<Pattern>.Selection` when you need only one boundary of the match, for example where a run of input ends at a delimiter. To search a Swift sequence or collection directly, use iterator with its `Search` trait instead. It builds on these types.
 
 ## Laws
 
