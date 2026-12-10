@@ -1,10 +1,14 @@
+@frozen
 public struct Search<Pattern> {
     public let pattern: Pattern
+
+    @inlinable
     public init(_ pattern: Pattern) { self.pattern = pattern }
 }
 
 extension Search {
 
+    @inlinable
     public func first<Position>(
         from start: Position,
         advance: (Position) -> Position?,
@@ -20,3 +24,7 @@ extension Search {
 }
 
 extension Search: Sendable where Pattern: Sendable {}
+
+extension Search: Equatable where Pattern: Equatable {}
+
+extension Search: Hashable where Pattern: Hashable {}

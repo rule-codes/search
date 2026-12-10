@@ -1,3 +1,5 @@
 extension Search {
-    public enum Boundary: Sendable { case start, end }
+
+    @frozen
+    public enum Boundary: Hashable { case start, end }
 }

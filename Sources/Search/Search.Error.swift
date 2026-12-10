@@ -1,3 +1,5 @@
 extension Search {
-    public enum Error: Swift::Error, Equatable { case notFound }
+
+    @frozen
+    public enum Error: Swift::Error, Hashable { case notFound }
 }
