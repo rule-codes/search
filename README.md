@@ -1,13 +1,40 @@
 # search
 
-Use this package to find the first place a pattern occurs when you define the positions yourself: you supply how to step from one position to the next and how to test the pattern at a position. Start from `Search<Pattern>`. Use `Search<Pattern>.Selection` when you need only one boundary of the match, for example where a run of input ends at a delimiter. To search a Swift sequence or collection directly, use iterator with its `Search` trait instead. It builds on these types.
+Use this package to find the first place a pattern occurs when you define the positions yourself: you supply how to step from one position to the next and how to test the pattern at a position.
+
+Class: atom.
+
+## Products
+
+- `Search` (library)
+- `Search Test Support` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Search
+
+- `Search` (struct)
+- `Search.Boundary` (enum)
+- `Search.Error` (enum)
+- `Search.Match` (struct)
+- `Search.Selection` (struct)
 
 ## Laws
 
-- The scan is linear and starts at `start` itself. `matching` is tried at `start` before `advance` is called, so a match at the start position is found without advancing.
-- The first position where `matching` returns a value wins. Later matches are never examined.
-- `matching` is also tried at the last position, the one for which `advance` returns `nil`. The search throws `.notFound` only after that position fails too.
-- The match runs from the position that matched to whatever `matching` returned there. Nothing checks that the end does not come before the start. An end equal to the start is a valid empty match.
-- If `advance` never returns `nil` and nothing matches, the search never ends.
-- Nothing is cached. Every call runs `advance` and `matching` again from `start`.
-- `Search<Pattern>.Selection.end(from:advance:matching:)` runs the same search and returns the match's start for `.start` and its end for `.end`.
+- `Search.Laws.delimiter(_:)`
+- `Search.Laws.equality(_:_:)`
+- `Search.Laws.exhaustion(_:from:advance:matching:)`
+- `Search.Laws.first(_:from:advance:matching:)`
+- `Search.Laws.linear(_:from:advance:matching:)`
+- `Search.Laws.selection(_:from:advance:matching:)`
+- `Search.Laws.span(_:from:advance:matching:)`
+- `Search.Laws.start(_:from:advance:matching:)`
+- `Search.Laws.uncached(_:from:advance:matching:)`
