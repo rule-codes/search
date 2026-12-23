@@ -4,6 +4,14 @@ Use this package to find the first place a pattern occurs when you define the po
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/search", branch: "main")`
+- `.product(name: "Search", package: "search")`
+- `.product(name: "Search Test Support", package: "search")`
+
 ## Products
 
 - `Search` (library)
@@ -26,6 +34,10 @@ Class: atom.
 - `Search.Error` (enum)
 - `Search.Match` (struct)
 - `Search.Selection` (struct)
+
+### Search_Test_Support
+
+- `Search.Laws` (enum)
 
 ## Laws
 
