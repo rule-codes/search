@@ -8,12 +8,19 @@ let package = Package(
         .library(name: "Search", targets: ["Search"]),
         .library(name: "Search Test Support", targets: ["Search Test Support"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main")
+    ],
     targets: [
-        .target(name: "Search"),
+        .target(name: "Search", dependencies: [.product(name: "Cardinal", package: "cardinal")]),
         .target(name: "Search Test Support", dependencies: [.target(name: "Search")], path: "Tests/Support"),
         .testTarget(
             name: "Search Tests",
-            dependencies: [.target(name: "Search"), .target(name: "Search Test Support")],
+            dependencies: [
+                .target(name: "Search"),
+                .target(name: "Search Test Support"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ],
             path: "Tests/Search Tests"
         ),
     ],

@@ -30,9 +30,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Search
 
 - `Search` (struct)
+- `Search.Approximation` (struct)
 - `Search.Boundary` (enum)
 - `Search.Error` (enum)
 - `Search.Match` (struct)
+- `Search.Occurrence` (struct)
 - `Search.Selection` (struct)
 
 ### Search_Test_Support
