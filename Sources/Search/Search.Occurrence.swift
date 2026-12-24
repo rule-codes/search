@@ -3,7 +3,7 @@ public import Cardinal
 extension Search {
 
     @frozen
-    public struct Occurrence: Hashable, Sendable {
+    public struct Occurrence: Hashable {
         public let end: Cardinal
         public let errors: Cardinal
 
