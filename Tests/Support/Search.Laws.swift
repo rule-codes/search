@@ -2,7 +2,6 @@ public import Search
 
 extension Search {
 
-    @frozen
     public enum Laws {}
 }
 
