@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Search/Search.Approximation.swift init index",
+    "digest": "3b85780829533150-8e8508c25f475502",
+    "claim": "safe",
+    "reason": "offset is below length, for `let length = search.pattern.count` counts what is enumerated, and absent, from which the row is made, has length / 64 words, rounded up.",
+    "writer": 9892
+  },
+  {
+    "place": "Sources/Search/Search.Approximation.swift scan index",
+    "digest": "6cb9b547e7559bef-5d8f7223574dbf7d",
+    "claim": "safe",
+    "reason": "index is one of column.indices, column has absent.count words, and each row of positions is made in init(_:errors:) from absent and never changes its count.",
+    "writer": 9892
+  }
+]

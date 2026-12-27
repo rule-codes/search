@@ -13,7 +13,7 @@ extension Search where Pattern: Swift.Collection, Pattern.Element: Hashable {
         @inlinable
         public init(_ search: Search, errors: Cardinal) {
             let length = search.pattern.count
-            let absent = [UInt64](repeating: 0, count: (length + 63) / 64)
+            let absent = [UInt64](repeating: 0, count: length / 64 + (length % 64 == 0 ? 0 : 1))
             var positions: [Pattern.Element: [UInt64]] = [:]
             for (offset, element) in search.pattern.enumerated() {
                 positions[element, default: absent][offset / 64] |= 1 << (offset % 64)
@@ -59,7 +59,7 @@ extension Search.Approximation {
     @inlinable
     func scan(_ text: some Swift.Sequence<Pattern.Element>, visit: (Search.Occurrence) -> Bool) {
         var column = [(rises: UInt64, falls: UInt64)](repeating: (.max, 0), count: absent.count)
-        let last: UInt64 = 1 << ((length + 63) % 64)
+        let last: UInt64 = 1 << ((length % 64 + 63) % 64)
         var end: UInt = 0
         var distance = UInt(length)
         if !visit(Search.Occurrence(end: Cardinal(end), errors: Cardinal(distance))) { return }
@@ -84,8 +84,8 @@ extension Search.Approximation {
                 carry = next
             }
             end += 1
-            if carry > 0 { distance += 1 }
-            if carry < 0 { distance -= 1 }
+            if carry > 0 { distance &+= 1 }
+            if carry < 0 { distance &-= 1 }
             if !visit(Search.Occurrence(end: Cardinal(end), errors: Cardinal(distance))) { return }
         }
     }

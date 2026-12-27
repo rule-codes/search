@@ -14,12 +14,12 @@ extension Search {
         advance: (Position) -> Position?,
         matching: (Pattern, Position) -> Position?
     ) throws(Search<Pattern>.Error) -> Match<Position> {
-        var position = start
-        while true {
+        var next: Position? = start
+        while let position = next {
             if let end = matching(pattern, position) { return Match(start: position, end: end) }
-            guard let next = advance(position) else { throw .notFound }
-            position = next
+            next = advance(position)
         }
+        throw .notFound
     }
 }
 
