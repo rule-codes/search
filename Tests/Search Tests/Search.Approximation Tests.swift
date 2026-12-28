@@ -1,4 +1,5 @@
 import Cardinal
+import Random
 import Search
 import Testing
 
@@ -7,7 +8,7 @@ struct `Search.Approximation Tests` {
 
     @Test
     func `short patterns agree for every number of errors`() {
-        var generator = Generator(state: 1)
+        var generator = Random.Splitmix64(seed: 1)
         for _ in 0..<500 {
             let length = Int.random(in: 0...12, using: &generator)
             let (pattern, text) = Self.sample(length: length, using: &generator)
@@ -17,7 +18,7 @@ struct `Search.Approximation Tests` {
 
     @Test(arguments: [63, 64, 65, 127, 128, 129, 200])
     func `patterns at and above the width of a word agree`(length: Int) {
-        var generator = Generator(state: UInt64(length))
+        var generator = Random.Splitmix64(seed: UInt64(length))
         for _ in 0..<4 {
             let (pattern, text) = Self.sample(length: length, using: &generator)
             Self.expect(pattern, in: text)
@@ -40,7 +41,7 @@ struct `Search.Approximation Tests` {
 
     @Test
     func `no error finds what exact search finds`() {
-        var generator = Generator(state: 2)
+        var generator = Random.Splitmix64(seed: 2)
         for _ in 0..<500 {
             let length = Int.random(in: 1...6, using: &generator)
             let (pattern, text) = Self.sample(length: length, using: &generator)
@@ -89,18 +90,6 @@ struct `Search.Approximation Tests` {
 
 extension `Search.Approximation Tests` {
 
-    struct Generator: RandomNumberGenerator {
-        var state: UInt64
-
-        mutating func next() -> UInt64 {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var mixed = state
-            mixed = (mixed ^ (mixed >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            mixed = (mixed ^ (mixed >> 27)) &* 0x94D0_49BB_1331_11EB
-            return mixed ^ (mixed >> 31)
-        }
-    }
-
     static func distances(_ pattern: [Int], _ text: [Int]) -> [Search<[Int]>.Occurrence] {
         var column = Array(0...pattern.count)
         var result = [Search<[Int]>.Occurrence(end: 0, errors: Cardinal(UInt(pattern.count)))]
@@ -116,7 +105,7 @@ extension `Search.Approximation Tests` {
         return result
     }
 
-    static func sample(length: Int, using generator: inout Generator) -> (pattern: [Int], text: [Int]) {
+    static func sample(length: Int, using generator: inout Random.Splitmix64) -> (pattern: [Int], text: [Int]) {
         let alphabet = 0..<Int.random(in: 2...5, using: &generator)
         func random(_ count: Int) -> [Int] { (0..<count).map { _ in Int.random(in: alphabet, using: &generator) } }
         let pattern = random(length)

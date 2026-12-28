@@ -9,7 +9,8 @@ let package = Package(
         .library(name: "Search Test Support", targets: ["Search Test Support"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/cardinal", branch: "main")
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
         .target(name: "Search", dependencies: [.product(name: "Cardinal", package: "cardinal")]),
@@ -20,6 +21,7 @@ let package = Package(
                 .target(name: "Search"),
                 .target(name: "Search Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Random", package: "random"),
             ],
             path: "Tests/Search Tests"
         ),
