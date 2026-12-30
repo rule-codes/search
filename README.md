@@ -4,13 +4,17 @@ Use this package to find the first place a pattern occurs when you define the po
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/search", branch: "main")`
 - `.product(name: "Search", package: "search")`
 - `.product(name: "Search Test Support", package: "search")`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
