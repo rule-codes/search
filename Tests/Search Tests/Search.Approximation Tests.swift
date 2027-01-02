@@ -92,7 +92,7 @@ extension `Search.Approximation Tests` {
 
     static func distances(_ pattern: [Int], _ text: [Int]) -> [Search<[Int]>.Occurrence] {
         var column = Array(0...pattern.count)
-        var result = [Search<[Int]>.Occurrence(end: 0, errors: Cardinal(UInt(pattern.count)))]
+        var result = [Search<[Int]>.Occurrence(end: 0, errors: Cardinal(counting: pattern))]
         for (offset, element) in text.enumerated() {
             var next = [0]
             for row in column.indices.dropFirst() {
